@@ -9,7 +9,11 @@ export const ListContext = React.createContext<ListContextProps>({
 })
 ListContext.displayName = 'ListContext'
 
-const ListContextProvider: FC<ListContextProps> = ({ list = [], children }) => {
+interface ListContextProviderProps extends ListContextProps {
+  children: React.ReactNode;
+}
+
+const ListContextProvider: FC<ListContextProviderProps> = ({ list = [], children }) => {
   const value = useMemo(() => ({ list }), [list])
   return <ListContext.Provider value={value}>{children}</ListContext.Provider>
 }
